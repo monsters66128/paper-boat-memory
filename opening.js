@@ -14,8 +14,9 @@ function openFilm(){
  $('#main').replaceChildren()
  const hero=document.createElement('section')
  hero.id='film'
- hero.innerHTML=`<div class="film-layer"><video playsinline disablepictureinpicture preload="auto" aria-label="歲月行舟，洪醒夫〈紙船印象〉開場影片" src="./assets/voyage.mp4"></video></div>
- <div class="film-top"><button id="film-home">回到記憶之河</button><span>01　歲月行舟</span></div>
+ hero.innerHTML=`<div class="film-layer"><video playsinline disablepictureinpicture preload="auto" aria-label="歲月行舟，洪醒夫〈紙船印象〉開場影片" src="./voyage.mp4"></video></div>
+ <div class="film-top"><button id="film-home">回到記憶之河</button><span>01　歲月行舟</span><button id="teach-skip">教師略過</button></div>
+ <dialog id="teach-check" aria-labelledby="skip-title"><h2 id="skip-title">進入教師預覽？</h2><p>略過影片，直接進入「印象迷霧」。這次略過不會將影片記為已看完。</p><button id="teach-back">取消</button> <button id="teach-go">確認略過</button></dialog>
  <div class="film-lead"><p>洪醒夫　／　紙船印象</p><h1>歲月行舟</h1><button id="film-start">▶　播放影片</button></div>
  <div class="film-foot"><div class="film-controls"><button id="film-play">播放</button><progress max="60" value="0" aria-label="影片進度"></progress><span id="clock">0:00 / 1:00</span><button id="sound">靜音</button></div>
  <p role="status" id="film-note">請先靜心觀賞影片，開啟紙船航程</p>
@@ -44,14 +45,59 @@ function openFilm(){
  }
  $('#film-home').onclick=()=>go(0)
  $('#sound').onclick=e=>{v.muted=!v.muted;e.currentTarget.textContent=v.muted?'開啟聲音':'靜音'}
+ const check=$('#teach-check'),start=$('#film-start')
+ let resume=false,timeout,failed=false,attempt=0
+ $('#teach-skip').onclick=()=>{
+   resume=!v.paused&&!failed
+   v.pause()
+   check.showModal()
+ }
+ $('#teach-back').onclick=()=>check.close()
+ check.onclose=()=>{if(resume&&!signal.aborted&&!failed)toggle()}
+ $('#teach-go').onclick=()=>{
+   resume=false
+   check.close()
+   preview=true
+   $('#mode').textContent='切換學生航行'
+   firstView='intro'
+   go(1)
+ }
+ function fail(){
+   if(signal.aborted)return
+   clearTimeout(timeout)
+   failed=true
+   v.pause()
+   hero.classList.remove('playing')
+   note.textContent='影片載入異常。請檢查網路後重試，或由教師略過。'
+   start.textContent='重新載入影片'
+   play.textContent='重試'
+ }
+ function monitor(){
+   clearTimeout(timeout)
+   if(!failed&&!v.paused)timeout=setTimeout(()=>{if(!v.paused&&v.readyState<3)fail()},12000)
+ }
+ signal.addEventListener('abort',()=>clearTimeout(timeout))
+ v.onwaiting=v.onplay=monitor
  function toggle(){
-   if(v.error)v.load()
-   if(v.paused)v.play().catch(()=>{if(!signal.aborted)$('#film-start').textContent='▶　點選播放'})
-   else v.pause()
+   if(!v.paused&&!failed&&!v.error){v.pause();return}
+   const current=++attempt
+   if(failed||v.error){
+     failed=false
+     furthest=0
+     start.textContent='載入中…'
+     note.textContent='正在重新載入影片…'
+     v.src='./voyage.mp4?retry='+Date.now()
+     v.load()
+   }
+   v.play().catch(err=>{
+     if(signal.aborted||current!==attempt||err.name==='AbortError')return
+     if(err.name==='NotAllowedError'){start.textContent='▶　點選播放';return}
+     fail()
+   })
  }
  $('#film-start').onclick=play.onclick=v.onclick=toggle
- v.onplaying=()=>{hero.classList.add('playing');play.textContent='暫停';if(sail.disabled)note.textContent='請先靜心觀賞影片，開啟紙船航程'}
- v.onpause=()=>{if(signal.aborted)return;hero.classList.remove('playing');play.textContent='繼續播放';$('#film-start').textContent='▶　繼續播放'}
+ v.onplaying=()=>{if(signal.aborted)return;clearTimeout(timeout);failed=false;hero.classList.add('playing');play.textContent='暫停';if(sail.disabled)note.textContent='請先靜心觀賞影片，開啟紙船航程'}
+ v.onpause=()=>{clearTimeout(timeout);if(signal.aborted||failed)return;hero.classList.remove('playing');play.textContent='繼續播放';$('#film-start').textContent='▶　繼續播放'}
  v.ontimeupdate=()=>{
    if(signal.aborted)return
    const d=v.duration||60
@@ -67,7 +113,7 @@ function openFilm(){
    play.textContent='重播';$('#film-start').textContent='▶　再看一次'
    if(sail.disabled)reveal()
  }
- v.onerror=()=>{if(!signal.aborted){hero.classList.remove('playing');note.textContent='影片載入失敗，請檢查網路後重試。';$('#film-start').textContent='重新載入'}}
+ v.onerror=fail
  if(state.watched)reveal()
  else toggle()
 }

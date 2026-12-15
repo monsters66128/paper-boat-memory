@@ -9,14 +9,14 @@ function toast(t){$('#toast').textContent=t;$('#toast').style.display='block';cl
 function scene(kind='map'){
  const asset=kind==='rain'?'rain':kind==='hands'?'hands':kind==='end'?'golden':kind==='mirror'?(view==='child'?'rain':'hands'):'river';
  const alts={river:'霧藍色河道穿過老屋與樹影，一艘紙船漂在水面',rain:'雨中的老屋前，孩子蹲下將紙船放入簷下水道',hands:'暖燈下，母親粗糙的雙手正在摺紙船',golden:'雨後的金色光線照亮河面與紙船'};
- return `<div class="cinema-art art-${kind}"><img src="./assets/${asset}.png" alt="${alts[asset]}" fetchpriority="high">${kind==='map'?`<img class="golden-memory" src="./assets/golden.png" alt="" style="opacity:${state.done.length/5*.75}">`:''}${kind==='fog'?'<div class="memory-haze"></div>':''}<span class="film-grain" aria-hidden="true"></span></div>`;
+ return `<div class="cinema-art art-${kind}"><img src="./${asset}.png" alt="${alts[asset]}" fetchpriority="high">${kind==='map'?`<img class="golden-memory" src="./golden.png" alt="" style="opacity:${state.done.length/5*.75}">`:''}${kind==='fog'?'<div class="memory-haze"></div>':''}<span class="film-grain" aria-hidden="true"></span></div>`;
 }
 const ports=[-1,1,2,3,4]
 function visited(n){return n===-1?state.watched:state.done.includes(n)}
-function locked(n){return n>0&&(!state.watched||!preview&&n>1&&!visited(n-1))}
+function locked(n){return n>0&&!preview&&(!state.watched||n>1&&!visited(n-1))}
 function nav(){
- document.querySelector("#mode").disabled=!state.watched
- document.querySelector("#mode").title=state.watched?"":"觀賞歲月行舟後開放教師預覽"
+ document.querySelector("#mode").disabled=!state.watched&&!preview
+ document.querySelector("#mode").title=state.watched||preview?"":"觀賞歲月行舟後開放教師預覽"
  save()
  const items=[0,...ports]
  if(page===5)items.push(5)

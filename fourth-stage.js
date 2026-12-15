@@ -26,7 +26,7 @@ function fourthStage(){
  const n=fourthAt,p=fourthPart,s=state.fourth.steps,done=n<s[p],ready=s.join('')==='334';
  const labels=['歲月裡的紙船','兩代人的船','把愛傳下去'];
  const j=journeys[n],b=twinBoats[n],q=sailQuiz[n];
- const photo=(src,alt)=>'<img src="./assets/'+src+'.png" alt="'+alt+'">';
+ const photo=(src,alt)=>'<img src="./'+src+'.png" alt="'+alt+'">';
  const options=(list,right)=>'<div class="memory-options">'+list.map((t,i)=>'<button data-four-answer="'+i+'" '+(done?'disabled':'')+' class="'+(done&&right===i?'correct':'')+'"><b>'+'ABC'[i]+'</b><span>'+t+'</span></button>').join('')+'</div>';
  let art='',task='',why='';
  if(p===0){
