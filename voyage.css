@@ -1,0 +1,30 @@
+/* A navigable, five-harbor route layered over the cinematic illustration. */
+body[data-page="0"] .map{height:790px;min-height:0}
+body[data-page="0"] .home-intro{top:32px}
+body[data-page="0"] .home-intro h1{font-size:clamp(34px,3.3vw,50px);line-height:1.4;margin:12px 0}
+body[data-page="0"] .home-intro .sub{font-size:16px}
+body[data-page="0"] .map>.cinema-art:after{background:linear-gradient(90deg,#081c2ba6,#081c2b22 60%),linear-gradient(0deg,#102229 0%,#10222922 40%,#10222933 100%)}
+body[data-page="0"] .map-label{top:258px;bottom:auto;left:6%;font-size:14px}
+.voyage-map{position:absolute;inset:310px 6% 45px;z-index:3}
+.voyage-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.voyage-line path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.route-halo{stroke:#f4d39140;stroke-width:18;filter:blur(6px)}
+.route-track{stroke:#162e35aa;stroke-width:6}
+.route-dashes{stroke:#e7c98c;stroke-width:2.5;stroke-dasharray:5 10;filter:drop-shadow(0 0 4px #e9c68466)}
+.tall-route{display:none}
+body[data-page="0"] .map-overlay{inset:0;display:block;pointer-events:none}
+body[data-page="0"] .port:nth-child(n){position:absolute;left:var(--x);top:var(--y);right:auto;bottom:auto;width:176px;min-height:100px;transform:translate(-50%,25px);padding:10px 14px 12px;pointer-events:auto;border:1px solid #d4b67a88;border-radius:5px;background:linear-gradient(135deg,#17353de8,#10262ced);box-shadow:0 9px 25px #0005}
+body[data-page="0"] .port:nth-child(n):hover{transform:translate(-50%,21px);background:#284942f2;border-color:#ffe1a5}
+body[data-page="0"] .port strong{font-size:23px;letter-spacing:.08em;white-space:nowrap}
+body[data-page="0"] .port small{font-size:13px;margin:0 0 3px}
+body[data-page="0"] .port span{font-size:13px;margin:4px 0 0}
+.harbor-marker{position:absolute;left:50%;top:-42px;width:30px;height:30px;transform:translateX(-50%);border:1px solid #e3c68e;border-radius:50%;background:#244049;color:#f9e0ab;font:16px/28px Georgia,serif;font-style:normal;text-align:center;box-shadow:0 0 0 5px #eed29520,0 0 20px #e2c08233}
+.harbor-marker:after{content:"";position:absolute;left:50%;top:30px;height:11px;border-left:1px solid #dab679}
+.port.visited .harbor-marker{background:#d2b477;color:#213632}
+.voyage-boat{position:absolute;left:var(--x);top:var(--y);width:112px;transform:translate(-50%,-116%);pointer-events:none;z-index:4;text-align:center;filter:drop-shadow(0 6px 12px #071b24a6)}
+.voyage-boat svg{display:block;width:100%;animation:paperboat-bob 4s ease-in-out infinite}
+.voyage-boat span{color:#f3dbab;font-size:13px;background:#17313bce;padding:3px 9px;border:1px solid #bfa26a55;border-radius:3px;white-space:nowrap}
+@keyframes paperboat-bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+@media(max-width:1100px) and (min-width:701px){body[data-page="0"] .port:nth-child(n){width:143px;padding:10px}.port strong{font-size:20px!important}.voyage-map{left:7%;right:7%}body[data-page="0"] .port span{font-size:12px}.voyage-boat{width:92px}}
+@media(max-width:700px){body[data-page="0"] .map{height:1110px}body[data-page="0"] .home-intro{top:28px}body[data-page="0"] .home-intro h1{font-size:30px}body[data-page="0"] .home-intro .sub{font-size:15px}body[data-page="0"] .map-label{top:260px;left:6%;font-size:13px;letter-spacing:.05em}.voyage-map{inset:335px 5% 35px}.wide-route{display:none}.tall-route{display:block}body[data-page="0"] .port:nth-child(n){left:var(--mx);top:var(--my);width:150px;min-height:95px;padding:8px 12px;transform:translate(-50%,23px)}body[data-page="0"] .port:nth-child(n):hover{transform:translate(-50%,20px)}body[data-page="0"] .port strong{font-size:21px}.voyage-boat{left:var(--mx);top:var(--my);width:85px;transform:translate(-50%,-111%)}body[data-page="0"] .map>.cinema-art img{object-position:53% center}.voyage-boat span{font-size:12px}.harbor-marker{width:27px;height:27px;line-height:25px;top:-39px}.harbor-marker:after{top:27px}}
+@media(max-width:370px){body[data-page="0"] .port:nth-child(n){width:134px}body[data-page="0"] .port strong{font-size:19px}body[data-page="0"] .home-intro h1{font-size:27px}}
